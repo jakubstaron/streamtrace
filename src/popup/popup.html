@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Streamtrace</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Stream list -->
+  <section id="view-list" class="view">
+    <header class="header">
+      <h1 class="logo"><img src="/assets/images/ui/logo.svg" alt="Streamtrace" width="129" height="24"></h1>
+      <div class="head-actions">
+        <button class="icon-btn" id="open-about" aria-label="About Streamtrace">
+          <img src="/assets/images/ui/info.svg" alt="" width="20" height="20">
+          <span class="tooltip" aria-hidden="true">About</span>
+        </button>
+        <button class="icon-btn" id="open-settings" aria-label="Settings">
+          <img src="/assets/images/ui/settings.svg" alt="" width="20" height="20">
+          <span class="tooltip tooltip-end" aria-hidden="true">Settings</span>
+        </button>
+      </div>
+    </header>
+    <p class="notice" id="paused" hidden>Tracking is paused. Turn it back on in Settings.</p>
+    <div class="list-wrap at-top">
+      <div id="list" class="list"></div>
+      <div class="fade fade-top" aria-hidden="true"></div>
+      <div class="fade" aria-hidden="true"></div>
+    </div>
+
+    <!-- Empty state: logo, description and illustration -->
+    <div class="empty-state" id="empty" hidden>
+      <div class="headline">
+        <img src="/assets/images/ui/logo.svg" alt="Streamtrace" width="173" height="32">
+        <p>Track which parts of a stream you've already watched while it was <span class="live live-inline">LIVE</span>. Watch your first stream to see how it works.</p>
+      </div>
+      <!-- A deck of three cards and the coins. The coins float; hovering one shuffles that platform's card to the top (shuffleTo in popup.js) -->
+      <div class="illustration">
+        <div class="deck">
+          <div class="deck-card" data-card="youtube">
+            <img class="deck-thumb" src="/assets/images/empty-state/thumbnail-youtube.jpg" alt="" width="288" height="162">
+            <div class="deck-channel">
+              <span class="avatars"><img src="/assets/images/platforms/youtube.svg" alt=""><img src="/assets/images/empty-state/avatar-youtube.png" alt=""></span>
+              <a class="channel-name" href="https://www.youtube.com/@ufc" title="Open UFC's channel">UFC</a><span class="dot"></span><span>LIVE</span>
+            </div>
+            <a class="deck-title" href="https://www.youtube.com/watch?v=6TRD7O1v3jw&amp;t=2092s">UFC 335: Post-Fight Press Confere…</a>
+            <div class="deck-watched">Watched</div>
+          </div>
+          <div class="deck-card" data-card="twitch">
+            <img class="deck-thumb" src="/assets/images/empty-state/thumbnail-twitch.jpg" alt="" width="288" height="162">
+            <div class="deck-channel">
+              <span class="avatars"><img src="/assets/images/platforms/twitch.svg" alt=""><img src="/assets/images/empty-state/avatar-twitch.png" alt=""></span>
+              <a class="channel-name" href="https://www.twitch.tv/eslcs" title="Open ESLCS's channel">ESLCS</a><span class="dot"></span><span>Streamed 5d ago</span>
+            </div>
+            <a class="deck-title" href="https://www.twitch.tv/eslcs/video/2370402205">Full Broadcast: IEM Katowice 2025…</a>
+            <div class="deck-watched">Watched</div>
+          </div>
+          <div class="deck-card" data-card="kick">
+            <img class="deck-thumb" src="/assets/images/empty-state/thumbnail-kick.jpg" alt="" width="288" height="162">
+            <div class="deck-channel">
+              <span class="avatars"><img src="/assets/images/platforms/kick-small.svg" alt=""><img src="/assets/images/empty-state/avatar-kick.png" alt=""></span>
+              <a class="channel-name" href="https://kick.com/gmhikaru/videos" title="Open GMHikaru's channel">GMHikaru</a><span class="dot"></span><span>Streamed 5h ago</span>
+            </div>
+            <a class="deck-title" href="https://kick.com/gmhikaru/videos/01a2568d-0c30-7da5-a2b3-7d3e4a0e0e95">WORLD CHESS CHAMPS GUKESH…</a>
+            <div class="deck-watched">Watched</div>
+          </div>
+        </div>
+        <img class="coin coin-kick" data-spin data-card="kick" src="/assets/images/empty-state/coin-kick.png" alt="" width="64" height="64">
+        <img class="coin coin-youtube" data-spin data-card="youtube" src="/assets/images/empty-state/coin-youtube.png" alt="" width="64" height="64">
+        <img class="coin coin-twitch" data-spin data-card="twitch" src="/assets/images/empty-state/coin-twitch.png" alt="" width="64" height="64">
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" hidden>
+    <header class="header header-center">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="close-settings" title="Close" aria-label="Close settings">
+        <img src="/assets/images/ui/close.svg" alt="" width="20" height="20">
+      </button>
+    </header>
+    <div class="settings">
+      <label class="tile">
+        <span class="platform">Streamtrace</span>
+        <input type="checkbox" class="switch" id="set-enabled">
+      </label>
+
+      <div class="section">
+        <h3>Platforms</h3>
+        <p class="lead">Choose where Streamtrace tracks the live streams you watch.</p>
+      </div>
+      <div class="tiles" id="platform-tiles">
+        <label class="tile">
+          <span class="platform"><img src="/assets/images/platforms/youtube.svg" alt="" class="plogo" width="40" height="40">YouTube</span>
+          <input type="checkbox" class="switch" data-platform="youtube">
+        </label>
+        <label class="tile">
+          <span class="platform"><img src="/assets/images/platforms/twitch.svg" alt="" class="plogo" width="40" height="40">Twitch</span>
+          <input type="checkbox" class="switch" data-platform="twitch">
+        </label>
+        <label class="tile">
+          <span class="platform"><img src="/assets/images/platforms/kick.svg" alt="" class="plogo" width="40" height="40">Kick</span>
+          <input type="checkbox" class="switch" data-platform="kick">
+        </label>
+      </div>
+
+      <button class="danger-btn" id="clear-all">Delete all watch history</button>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="view-about" class="view" hidden>
+    <header class="header header-center">
+      <h2>About Streamtrace</h2>
+      <button class="icon-btn" id="close-about" title="Close" aria-label="Close about">
+        <img src="/assets/images/ui/close.svg" alt="" width="20" height="20">
+      </button>
+    </header>
+    <div class="list-wrap at-top">
+      <div class="about" id="about">
+        <div class="intro">
+          <p class="intro-lead">Streamtrace remembers which parts of a stream you watched while it was live on YouTube, Twitch or Kick.</p>
+          <p class="intro-note">Your watch history is stored locally on your computer and never shared.</p>
+        </div>
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Live stream markers</h3>
+            <p>As you watch live, the parts you've seen turn green on the player.</p>
+          </div>
+          <img src="/assets/images/about/live-stream-markers.jpg" alt="" width="470" height="200">
+        </article>
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Finished stream markers</h3>
+            <p>Come back to the replay and see at a glance what you've watched and what you missed.</p>
+          </div>
+          <img src="/assets/images/about/finished-stream-markers.jpg" alt="" width="470" height="200">
+        </article>
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Stream panel</h3>
+            <p>A panel below the stream shows that it's being tracked and how much you've watched.</p>
+          </div>
+          <img src="/assets/images/about/stream-panel.jpg" alt="" width="470" height="200">
+        </article>
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Watch history</h3>
+            <p>Find all your streams in one list. Your watch history never leaves your browser.</p>
+          </div>
+          <img src="/assets/images/about/watch-history.jpg" alt="" width="470" height="260">
+        </article>
+      </div>
+      <div class="fade fade-top" aria-hidden="true"></div>
+      <div class="fade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <script src="../shared/utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

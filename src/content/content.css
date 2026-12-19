@@ -1,0 +1,88 @@
+/* Own palette (YouTube's CSS variables differ between theme versions). */
+#streamtrace-panel {
+  --streamtrace-fg: #0f0f0f;
+  --streamtrace-muted: #606060;
+  --streamtrace-bg: rgba(0, 0, 0, 0.05);
+  --streamtrace-bg-hover: rgba(0, 0, 0, 0.1);
+  --streamtrace-track: rgba(128, 128, 128, 0.22);
+  --streamtrace-seen: #2ba640;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--streamtrace-fg);
+  background: var(--streamtrace-bg);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 12px 0 0;
+  box-sizing: border-box;
+  cursor: pointer; /* click anywhere to expand/collapse */
+  transition: background-color 0.15s;
+}
+#streamtrace-panel:hover { background: var(--streamtrace-bg-hover); }
+html[dark] #streamtrace-panel,
+html.tw-root--theme-dark #streamtrace-panel,
+#streamtrace-panel.streamtrace-dark {
+  --streamtrace-fg: #f1f1f1;
+  --streamtrace-muted: #aaaaaa;
+  --streamtrace-bg: rgba(255, 255, 255, 0.08);
+  --streamtrace-bg-hover: rgba(255, 255, 255, 0.14);
+  --streamtrace-track: rgba(255, 255, 255, 0.16);
+}
+#streamtrace-panel * { box-sizing: border-box; }
+/* Twitch: spacing from the title section */
+html[class*="tw-root"] #streamtrace-panel { margin: 10px 20px 0; }
+
+#streamtrace-panel .streamtrace-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#streamtrace-panel .streamtrace-grow { flex: 1 1 auto; }
+#streamtrace-panel .streamtrace-stat { white-space: nowrap; }
+#streamtrace-panel b { font-weight: 500; }
+
+#streamtrace-panel .streamtrace-badge {
+  font-size: 11px; font-weight: 600; letter-spacing: .04em;
+  padding: 2px 7px; border-radius: 4px; color: #fff; background: #606060;
+}
+#streamtrace-panel .streamtrace-badge.streamtrace-live { background: var(--streamtrace-seen); } /* the same green as watched parts on the progress bar */
+#streamtrace-panel .streamtrace-badge.streamtrace-upcoming { background: #065fd4; }
+
+#streamtrace-panel .streamtrace-btn {
+  font: inherit; font-size: 12px; color: var(--streamtrace-fg);
+  background: rgba(128, 128, 128, 0.18); border: 0; border-radius: 14px;
+  padding: 4px 10px; cursor: pointer;
+}
+#streamtrace-panel .streamtrace-btn:hover { background: rgba(128, 128, 128, 0.32); }
+#streamtrace-panel .streamtrace-icon { padding: 4px 8px; }
+
+#streamtrace-panel.streamtrace-collapsed .streamtrace-body { display: none; }
+#streamtrace-panel .streamtrace-body { margin-top: 10px; }
+#streamtrace-panel .streamtrace-bar {
+  position: relative; height: 14px; border-radius: 4px;
+  background: var(--streamtrace-track); cursor: pointer;
+}
+#streamtrace-panel .streamtrace-segs { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; }
+#streamtrace-panel .streamtrace-seg { position: absolute; top: 0; bottom: 0; background: var(--streamtrace-seen); }
+#streamtrace-panel .streamtrace-cursor {
+  position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px;
+  background: var(--streamtrace-fg); border-radius: 2px; pointer-events: none;
+}
+#streamtrace-panel .streamtrace-tip {
+  display: none; position: absolute; bottom: 20px; transform: translateX(-50%);
+  background: rgba(15, 15, 15, .95); color: #fff; font-size: 12px;
+  padding: 5px 9px; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 5;
+}
+#streamtrace-panel .streamtrace-bar.streamtrace-noseek { cursor: default; }
+#streamtrace-panel .streamtrace-foot { display: flex; justify-content: space-between; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--streamtrace-muted); }
+
+/* watched parts on the player's progress bar (replay and live, also when seeking is disabled) */
+.streamtrace-pbar { position: absolute; inset: 0; pointer-events: none; z-index: 36; } /* above the red progress (34) and the hover preview (35) */
+.streamtrace-pbar > div { position: absolute; top: 0; bottom: 0; background: #2ba640; }
+/* green player dot: always when live, in a replay only over a watched part */
+#movie_player.streamtrace-dot-seen .ytp-scrubber-button { background: #2ba640 !important; }
+/* Twitch: green parts on the replay bar, above the purple progress and the white buffer */
+.streamtrace-tbar { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.streamtrace-tbar > div { position: absolute; top: 0; bottom: 0; background: #2ba640; }
+/* Kick: green parts on the player bar. The played part of Kick's bar (brand green) turns white,
+   so that green only ever means "watched" */
+.streamtrace-kbar { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.streamtrace-kbar > div { position: absolute; top: 0; bottom: 0; background: #2ba640; }
+.streamtrace-kick-on .bg-media-fg-brand { background-color: rgba(255, 255, 255, 0.75) !important; }
+.streamtrace-kick-on.streamtrace-dot-seen [role="slider"] { background-color: #2ba640 !important; }

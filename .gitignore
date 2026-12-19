@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Packaged builds
+*.zip
+*.crx
+*.pem
