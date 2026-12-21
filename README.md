@@ -19,7 +19,7 @@ Only streams you watch **live** are tracked. Ordinary videos, and replays of str
 
 ## Installation
 
-Streamtrace is not in the Chrome Web Store yet. To install it from source (Chrome 111 or newer):
+Coming soon to the Chrome Web Store. Until then, install it from source (Chrome 111 or newer):
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
