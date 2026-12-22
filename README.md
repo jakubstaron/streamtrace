@@ -40,8 +40,7 @@ Your browser ties your saved history to the folder's location, so don't move or 
 manifest.json
 assets/
   icons/               extension icons
-  images/              images used by the popup
-docs/images/           images used in this README
+  images/              images used by the popup and this README
 src/
   shared/utils.js      time ranges and formatting
   content/
