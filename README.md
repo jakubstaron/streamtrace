@@ -2,7 +2,7 @@
 
 A Chrome extension that remembers which parts of a live stream you've already watched on **YouTube**, **Twitch** and **Kick**. When you come back, even after the broadcast has ended, you can see at a glance what you missed.
 
-![The Streamtrace panel with watched parts marked in green](docs/images/panel.png)
+![The Streamtrace popup with the watch history](assets/images/about/watch-history.jpg)
 
 ## Features
 
@@ -15,7 +15,9 @@ A Chrome extension that remembers which parts of a live stream you've already wa
 
 Only streams you watch **live** are tracked. Ordinary videos, and replays of streams you never saw live, are ignored.
 
-![Hovering the timeline shows the stream time and the clock time](docs/images/panel-long-stream-tooltip.png)
+
+![The Streamtrace Live Stream Markers](assets/images/about/live-stream-markers.jpg)
+
 
 ## Installation
 
