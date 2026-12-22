@@ -157,6 +157,18 @@
     </div>
   </section>
 
+  <!-- Confirmation dialog, filled in by showDialog in popup.js. An in-page dialog because Safari doesn't show confirm() and alert() in extension popups. -->
+  <dialog class="dialog" id="dialog" role="alertdialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="dialog-actions">
+        <button class="outline-btn" id="dialog-cancel" value="" autofocus>Cancel</button>
+        <button class="danger-btn" id="dialog-action" value="ok"></button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="../shared/utils.js"></script>
   <script src="popup.js"></script>
 </body>

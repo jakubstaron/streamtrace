@@ -314,15 +314,39 @@ document.getElementById('close-settings').addEventListener('click', showList);
 swEnabled.addEventListener('change', saveSettings);
 swPlatforms.forEach((sw) => sw.addEventListener('change', saveSettings));
 
+// Opens the in-page dialog and resolves to true only when the action button is clicked (not on Cancel or Esc).
+// Without `action` it's a plain message with a single OK button.
+function showDialog({ title, text = '', action }) {
+  const dialog = document.getElementById('dialog');
+  const actionBtn = document.getElementById('dialog-action');
+  const textEl = document.getElementById('dialog-text');
+  document.getElementById('dialog-title').textContent = title;
+  textEl.textContent = text;
+  textEl.hidden = !text;
+  document.getElementById('dialog-cancel').textContent = action ? 'Cancel' : 'OK';
+  actionBtn.textContent = action || '';
+  actionBtn.hidden = !action;
+  dialog.returnValue = '';
+  return new Promise((resolve) => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
+    dialog.showModal();
+  });
+}
+
 document.getElementById('clear-all').addEventListener('click', async () => {
   const all = await chrome.storage.local.get(null);
   const keys = Object.keys(all).filter((k) => RECORD_KEY.test(k));
   if (!keys.length) {
-    alert('There is no saved watch history.');
+    await showDialog({ title: 'There is no saved watch history.' });
     return;
   }
   const streams = keys.length === 1 ? '1 stream' : `${keys.length} streams`;
-  if (!confirm(`Delete all watch history?\n\nYour watch history for ${streams} will be deleted. This can't be undone.`)) return;
+  const confirmed = await showDialog({
+    title: 'Delete all watch history?',
+    text: `Your watch history for ${streams} will be deleted. This can't be undone.`,
+    action: 'Delete',
+  });
+  if (!confirmed) return;
   await chrome.storage.local.remove(keys);
   showList();
 });

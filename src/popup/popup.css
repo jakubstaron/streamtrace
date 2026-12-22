@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
   border: 0; border-radius: 8px; background: none; cursor: pointer; position: relative;
 }
 .icon-btn:hover { background: var(--accent); }
-.icon-btn:focus-visible, .more:focus-visible, .switch:focus-visible, .danger-btn:focus-visible, .channel-name:focus-visible {
+.icon-btn:focus-visible, .more:focus-visible, .switch:focus-visible, .danger-btn:focus-visible, .outline-btn:focus-visible, .channel-name:focus-visible {
   outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
 }
 
@@ -281,6 +281,28 @@ span.coin { width: 64px; height: 64px; perspective: 260px; --depth: 5px; }
   font-size: 14px; font-weight: 500; transition: background-color 0.15s;
 }
 .danger-btn:hover { background: color-mix(in oklch, var(--destructive) 20%, transparent); }
+/* shadcn/ui button, "outline" variant, same shape as .danger-btn */
+.outline-btn {
+  height: 32px; padding: 0 16px; border: 1px solid var(--border); border-radius: 9999px; cursor: pointer;
+  background: var(--background); color: var(--text); font-size: 14px; font-weight: 500; transition: background-color 0.15s;
+}
+.outline-btn:hover { background: var(--accent); }
+
+/* ---------- dialog ---------- */
+
+/* shadcn/ui alert dialog. The native <dialog> provides the top layer, the focus trap and closing with Esc. */
+.dialog {
+  width: calc(100% - 96px); padding: 24px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--background); color: var(--text);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.dialog[open] { animation: dialog-in 0.2s ease-out; }
+.dialog::backdrop { background: rgb(0 0 0 / 0.5); animation: backdrop-in 0.2s ease-out; }
+.dialog h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.dialog p { margin: 8px 0 0; color: var(--text-2); font-size: 14px; line-height: 1.4; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+@keyframes dialog-in { from { opacity: 0; transform: scale(0.95); } }
+@keyframes backdrop-in { from { opacity: 0; } }
 
 /* ---------- about ---------- */
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Streamtrace – Track What You Watched Live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remembers which parts of a stream on YouTube, Twitch or Kick you've already watched while it was live.",
   "minimum_chrome_version": "111",
   "icons": {
