@@ -1,12 +1,12 @@
 # Privacy Policy
 
-Last updated: 19 December 2026
+Last updated: 22 December 2026
 
 Streamtrace remembers which parts of live streams you've watched on YouTube, Twitch and Kick. To do that, it handles some information about your viewing. All of it is saved only on your computer. Streamtrace has no server, no account, no ads and no analytics, and its developer never receives your data.
 
 ## What Streamtrace handles
 
-While you watch a live stream, or return to its replay, the extension reads these from the page and saves them in your Chrome profile (`chrome.storage.local`):
+While you watch a live stream, or return to its replay, the extension reads these from the page and saves them in your browser profile (`chrome.storage.local`):
 
 - the stream: its title, channel, address details, and start and end time;
 - your viewing: which parts you watched and when you visited the stream;

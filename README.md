@@ -1,6 +1,8 @@
 # Streamtrace
 
-A Chrome extension that remembers which parts of a live stream you've already watched on **YouTube**, **Twitch** and **Kick**. When you come back, even after the broadcast has ended, you can see at a glance what you missed.
+A browser extension that remembers which parts of a live stream you've already watched on **YouTube**, **Twitch** and **Kick**. When you come back, even after the broadcast has ended, you can see at a glance what you missed.
+
+Works in Chrome, Brave and other Chromium-based browsers, such as Edge, Opera and Vivaldi.
 
 ![The Streamtrace popup with the watch history](assets/images/about/watch-history.jpg)
 
@@ -21,14 +23,16 @@ Only streams you watch **live** are tracked. Ordinary videos, and replays of str
 
 ## Installation
 
-Coming soon to the Chrome Web Store. Until then, install it from source (Chrome 111 or newer):
+**Coming soon to the Chrome Web Store**, which works with all of these browsers. Until then, install it manually (Chromium 111 or newer):
 
 1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
+2. Open your browser's extensions page (`chrome://extensions` in Chrome, `brave://extensions` in Brave) and turn on **Developer mode**.
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 4. Refresh any YouTube, Twitch or Kick tabs that are already open.
 
-Chrome ties your saved history to the folder's location, so don't move or rename the folder after installing.
+Step-by-step guides: [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) · [Opera](https://help.opera.com/en/extensions/testing/) · [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/). In Brave, the steps are the same as in Chrome.
+
+Your browser ties your saved history to the folder's location, so don't move or rename the folder after installing.
 
 ## Project structure
 
@@ -51,7 +55,7 @@ src/
   popup/               stream list, settings and About
 ```
 
-Plain JavaScript, with no dependencies and no build step. After changing a file, click ↻ next to the extension in `chrome://extensions` and refresh the site.
+Plain JavaScript, with no dependencies and no build step. After changing a file, click ↻ next to the extension on your browser's extensions page and refresh the site.
 
 ## How it works
 
@@ -67,7 +71,7 @@ Twitch and Kick are read from the page only; the extension doesn't call their AP
 
 ## Known limitations
 
-- Only viewing in the same Chrome profile counts, not on your phone or TV.
+- Only viewing in the same browser profile counts, not on your phone or TV.
 - If the creator trims the replay, saved parts may shift.
 - YouTube: if the broadcast had gaps of more than 2 minutes in total, the timeline shows no clock times.
 - Twitch: after using Stream Rewind (for subscribers), the extension still assumes you're at the live edge.
